@@ -1,0 +1,1144 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tata Motors Business Proposal Generator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            background: rgba(255, 255, 255, 0.95);
+            border-radius: 20px;
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .header p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .main-content {
+            padding: 30px;
+        }
+
+        .section-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 25px;
+            margin-bottom: 30px;
+        }
+
+        .section-card {
+            background: white;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+            position: relative;
+        }
+
+        .section-card:hover {
+            transform: translateY(-5px);
+            border-color: #667eea;
+            box-shadow: 0 15px 35px rgba(102, 126, 234, 0.2);
+        }
+
+        .section-card.selected {
+            border-color: #4CAF50;
+            background: linear-gradient(135deg, rgba(76, 175, 80, 0.05) 0%, rgba(102, 126, 234, 0.05) 100%);
+        }
+
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 20px;
+        }
+
+        .section-title {
+            font-size: 1.4rem;
+            color: #1e3c72;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-title::before {
+            content: '';
+            width: 4px;
+            height: 20px;
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            border-radius: 2px;
+        }
+
+        .section-checkbox {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            font-weight: 500;
+            color: #666;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 8px;
+            background: rgba(102, 126, 234, 0.1);
+            transition: all 0.3s ease;
+        }
+
+        .section-checkbox:hover {
+            background: rgba(102, 126, 234, 0.15);
+        }
+
+        .section-checkbox input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            cursor: pointer;
+            accent-color: #4CAF50;
+        }
+
+        .section-checkbox.checked {
+            background: rgba(76, 175, 80, 0.15);
+            color: #4CAF50;
+            font-weight: 600;
+        }
+
+        .input-group {
+            margin-bottom: 20px;
+        }
+
+        .input-label {
+            display: block;
+            margin-bottom: 8px;
+            color: #333;
+            font-weight: 500;
+        }
+
+        .input-textarea {
+            width: 100%;
+            min-height: 120px;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 10px;
+            font-size: 14px;
+            font-family: inherit;
+            resize: vertical;
+            transition: border-color 0.3s ease;
+        }
+
+        .input-textarea:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .button-group {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+        }
+
+        .generate-btn {
+            background: linear-gradient(45deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .generate-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(102, 126, 234, 0.4);
+        }
+
+        .generate-btn:active {
+            transform: translateY(0);
+        }
+
+        .generate-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .regenerate-btn {
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 6px;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .regenerate-btn:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 6px 15px rgba(245, 87, 108, 0.3);
+        }
+
+        .output-container {
+            margin-top: 20px;
+            min-height: 60px;
+            background: #f8f9fa;
+            border-radius: 10px;
+            border: 1px solid #e1e5e9;
+            transition: all 0.3s ease;
+        }
+
+        .output-content {
+            padding: 20px;
+            font-size: 14px;
+            line-height: 1.6;
+            color: #333;
+            white-space: pre-wrap;
+        }
+
+        .loading {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 30px;
+            color: #666;
+        }
+
+        .loading::after {
+            content: '';
+            width: 20px;
+            height: 20px;
+            border: 2px solid #e1e5e9;
+            border-top: 2px solid #667eea;
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+            margin-left: 10px;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .error {
+            background: #fee;
+            color: #c33;
+            border-color: #fcc;
+        }
+
+        .success {
+            background: #efe;
+            color: #363;
+            border-color: #cfc;
+        }
+
+        .full-proposal-section {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            margin-top: 30px;
+            text-align: center;
+        }
+
+        .selection-info {
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            padding: 15px;
+            margin: 15px 0;
+            font-size: 14px;
+        }
+
+        .selected-sections {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 10px;
+        }
+
+        .selected-section-tag {
+            background: rgba(255, 255, 255, 0.2);
+            padding: 4px 12px;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 500;
+        }
+
+        .full-proposal-btn {
+            background: white;
+            color: #667eea;
+            border: none;
+            padding: 15px 40px;
+            border-radius: 10px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 15px;
+        }
+
+        .full-proposal-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.2);
+        }
+
+        .full-proposal-btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #667eea;
+            display: block;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        .proposal-output {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin-top: 30px;
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+            display: none;
+        }
+
+        .proposal-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid #e1e5e9;
+        }
+
+        .proposal-section {
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .proposal-section.included {
+            display: block;
+        }
+
+        .proposal-section h3 {
+            color: #1e3c72;
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            padding-left: 15px;
+            border-left: 4px solid #667eea;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .proposal-section h3::before {
+            content: '✓';
+            background: #4CAF50;
+            color: white;
+            border-radius: 50%;
+            width: 20px;
+            height: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .proposal-content {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 10px;
+            border-left: 4px solid #667eea;
+            white-space: pre-wrap;
+            line-height: 1.6;
+        }
+
+        .proposal-summary {
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.1) 0%, rgba(118, 75, 162, 0.1) 100%);
+            padding: 20px;
+            border-radius: 10px;
+            margin-bottom: 30px;
+            border: 1px solid rgba(102, 126, 234, 0.2);
+        }
+
+        .proposal-summary h3 {
+            color: #1e3c72;
+            margin-bottom: 15px;
+            border: none;
+            padding: 0;
+        }
+
+        .proposal-summary h3::before {
+            display: none;
+        }
+
+        .download-btn {
+            background: linear-gradient(45deg, #4facfe, #00f2fe);
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 20px;
+        }
+
+        .download-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 20px rgba(79, 172, 254, 0.4);
+        }
+
+        @media (max-width: 768px) {
+            .section-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .header h1 {
+                font-size: 2rem;
+            }
+            
+            .main-content {
+                padding: 20px;
+            }
+            
+            .section-card {
+                padding: 20px;
+            }
+            
+            .section-header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>🚗 Tata Motors Business Proposal Generator</h1>
+            <p>AI-Powered Proposal Creation with LangChain & RAG Technology</p>
+        </div>
+
+        <div class="main-content">
+            <!-- Statistics Dashboard -->
+            <div class="stats-container">
+                <div class="stat-card">
+                    <span class="stat-number" id="totalProposals">0</span>
+                    <div class="stat-label">Sections Generated</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="avgResponseTime">0s</span>
+                    <div class="stat-label">Avg Response Time</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="vectorDocs">Loading...</span>
+                    <div class="stat-label">Vector DB Documents</div>
+                </div>
+                <div class="stat-card">
+                    <span class="stat-number" id="apiStatus">🟡</span>
+                    <div class="stat-label">System Status</div>
+                </div>
+            </div>
+
+            <!-- Section Input Cards -->
+            <div class="section-grid">
+                <!-- Description Section -->
+                <div class="section-card" data-section="description">
+                    <div class="section-header">
+                        <h2 class="section-title">📋 Project Description</h2>
+                        <label class="section-checkbox" onclick="toggleSection('description')">
+                            <input type="checkbox" id="descriptionCheckbox" onchange="updateSectionSelection()">
+                            <span>Include in proposal</span>
+                        </label>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="descriptionInput">Describe your project objectives and goals:</label>
+                        <textarea 
+                            id="descriptionInput" 
+                            class="input-textarea" 
+                            placeholder="Enter project description, objectives, key challenges to address, and expected business impact..."
+                        ></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button class="generate-btn" onclick="generateSection('description')">
+                            Generate Description
+                        </button>
+                        <button class="regenerate-btn" onclick="regenerateSection('description')" style="display:none;">
+                            Regenerate
+                        </button>
+                    </div>
+                    <div id="descriptionOutput" class="output-container" style="display:none;">
+                        <div class="output-content"></div>
+                    </div>
+                </div>
+
+                <!-- Deliverables Section -->
+                <div class="section-card" data-section="deliverables">
+                    <div class="section-header">
+                        <h2 class="section-title">📦 Project Deliverables</h2>
+                        <label class="section-checkbox" onclick="toggleSection('deliverables')">
+                            <input type="checkbox" id="deliverablesCheckbox" onchange="updateSectionSelection()">
+                            <span>Include in proposal</span>
+                        </label>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="deliverablesInput">Specify what will be delivered:</label>
+                        <textarea 
+                            id="deliverablesInput" 
+                            class="input-textarea" 
+                            placeholder="List key deliverables, systems, components, documentation, training materials..."
+                        ></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button class="generate-btn" onclick="generateSection('deliverables')">
+                            Generate Deliverables
+                        </button>
+                        <button class="regenerate-btn" onclick="regenerateSection('deliverables')" style="display:none;">
+                            Regenerate
+                        </button>
+                    </div>
+                    <div id="deliverablesOutput" class="output-container" style="display:none;">
+                        <div class="output-content"></div>
+                    </div>
+                </div>
+
+                <!-- Timeline Section -->
+                <div class="section-card" data-section="timeline">
+                    <div class="section-header">
+                        <h2 class="section-title">⏱️ Project Timeline</h2>
+                        <label class="section-checkbox" onclick="toggleSection('timeline')">
+                            <input type="checkbox" id="timelineCheckbox" onchange="updateSectionSelection()">
+                            <span>Include in proposal</span>
+                        </label>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="timelineInput">Define project phases and duration:</label>
+                        <textarea 
+                            id="timelineInput" 
+                            class="input-textarea" 
+                            placeholder="Specify project duration, phases, key milestones, and critical dependencies..."
+                        ></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button class="generate-btn" onclick="generateSection('timeline')">
+                            Generate Timeline
+                        </button>
+                        <button class="regenerate-btn" onclick="regenerateSection('timeline')" style="display:none;">
+                            Regenerate
+                        </button>
+                    </div>
+                    <div id="timelineOutput" class="output-container" style="display:none;">
+                        <div class="output-content"></div>
+                    </div>
+                </div>
+
+                <!-- Cost Section -->
+                <div class="section-card" data-section="cost">
+                    <div class="section-header">
+                        <h2 class="section-title">💰 Cost Breakdown</h2>
+                        <label class="section-checkbox" onclick="toggleSection('cost')">
+                            <input type="checkbox" id="costCheckbox" onchange="updateSectionSelection()">
+                            <span>Include in proposal</span>
+                        </label>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="costInput">Provide cost requirements and constraints:</label>
+                        <textarea 
+                            id="costInput" 
+                            class="input-textarea" 
+                            placeholder="Specify budget range, cost categories, resources needed, and financial constraints..."
+                        ></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button class="generate-btn" onclick="generateSection('cost')">
+                            Generate Cost Breakdown
+                        </button>
+                        <button class="regenerate-btn" onclick="regenerateSection('cost')" style="display:none;">
+                            Regenerate
+                        </button>
+                    </div>
+                    <div id="costOutput" class="output-container" style="display:none;">
+                        <div class="output-content"></div>
+                    </div>
+                </div>
+
+                <!-- Scope Section -->
+                <div class="section-card" data-section="scope">
+                    <div class="section-header">
+                        <h2 class="section-title">🎯 Scope of Work</h2>
+                        <label class="section-checkbox" onclick="toggleSection('scope')">
+                            <input type="checkbox" id="scopeCheckbox" onchange="updateSectionSelection()">
+                            <span>Include in proposal</span>
+                        </label>
+                    </div>
+                    <div class="input-group">
+                        <label class="input-label" for="scopeInput">Define the scope and boundaries:</label>
+                        <textarea 
+                            id="scopeInput" 
+                            class="input-textarea" 
+                            placeholder="Specify work scope, boundaries, inclusions, exclusions, assumptions, and limitations..."
+                        ></textarea>
+                    </div>
+                    <div class="button-group">
+                        <button class="generate-btn" onclick="generateSection('scope')">
+                            Generate Scope
+                        </button>
+                        <button class="regenerate-btn" onclick="regenerateSection('scope')" style="display:none;">
+                            Regenerate
+                        </button>
+                    </div>
+                    <div id="scopeOutput" class="output-container" style="display:none;">
+                        <div class="output-content"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Full Proposal Generation Section -->
+            <div class="full-proposal-section">
+                <h2>🚀 Generate Complete Proposal</h2>
+                <p>Combine your selected sections into a professional, formatted proposal document</p>
+                
+                <div class="selection-info">
+                    <div>Selected Sections: <span id="selectedCount">0</span></div>
+                    <div class="selected-sections" id="selectedSectionsList">
+                        <!-- Selected sections will be displayed here -->
+                    </div>
+                </div>
+                
+                <button class="full-proposal-btn" id="generateFullProposalBtn" onclick="generateFullProposal()" disabled>
+                    Generate Full Proposal
+                </button>
+            </div>
+
+            <!-- Full Proposal Output -->
+            <div id="proposalOutput" class="proposal-output">
+                <div class="proposal-header">
+                    <h1 id="proposalTitle">Tata Motors Business Proposal</h1>
+                    <p id="proposalTimestamp"></p>
+                </div>
+
+                <div class="proposal-summary">
+                    <h3>📊 Proposal Summary</h3>
+                    <div id="proposalSummaryContent">
+                        <p>This proposal includes <span id="summarySelectedCount">0</span> sections as requested:</p>
+                        <div id="summarySectionsList"></div>
+                    </div>
+                </div>
+
+                <div id="proposalDescriptionSection" class="proposal-section">
+                    <h3>📋 Project Description</h3>
+                    <div class="proposal-content" id="proposalDescriptionContent"></div>
+                </div>
+
+                <div id="proposalDeliverablesSection" class="proposal-section">
+                    <h3>📦 Project Deliverables</h3>
+                    <div class="proposal-content" id="proposalDeliverablesContent"></div>
+                </div>
+
+                <div id="proposalTimelineSection" class="proposal-section">
+                    <h3>⏱️ Project Timeline</h3>
+                    <div class="proposal-content" id="proposalTimelineContent"></div>
+                </div>
+
+                <div id="proposalCostSection" class="proposal-section">
+                    <h3>💰 Cost Breakdown</h3>
+                    <div class="proposal-content" id="proposalCostContent"></div>
+                </div>
+
+                <div id="proposalScopeSection" class="proposal-section">
+                    <h3>🎯 Scope of Work</h3>
+                    <div class="proposal-content" id="proposalScopeContent"></div>
+                </div>
+
+                <div style="text-align: center; margin-top: 30px;">
+                    <button class="download-btn" onclick="downloadProposal()">
+                        💾 Download Proposal as PDF
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Global variables
+        let sectionData = {
+            description: '',
+            deliverables: '',
+            timeline: '',
+            cost: '',
+            scope: ''
+        };
+        
+        let selectedSections = new Set();
+        let totalGeneratedSections = 0;
+        let responseTimes = [];
+
+        // Initialize the app
+        document.addEventListener('DOMContentLoaded', function() {
+            loadVectorStoreStats();
+            checkApiHealth();
+            updateSectionSelection();
+        });
+
+        // Toggle section selection
+        function toggleSection(section) {
+            const checkbox = document.getElementById(section + 'Checkbox');
+            checkbox.checked = !checkbox.checked;
+            updateSectionSelection();
+        }
+
+        // Update section selection display
+        function updateSectionSelection() {
+            selectedSections.clear();
+            
+            // Check each section checkbox
+            const sections = ['description', 'deliverables', 'timeline', 'cost', 'scope'];
+            sections.forEach(section => {
+                const checkbox = document.getElementById(section + 'Checkbox');
+                const card = document.querySelector(`[data-section="${section}"]`);
+                const checkboxLabel = card.querySelector('.section-checkbox');
+                
+                if (checkbox.checked) {
+                    selectedSections.add(section);
+                    card.classList.add('selected');
+                    checkboxLabel.classList.add('checked');
+                } else {
+                    card.classList.remove('selected');
+                    checkboxLabel.classList.remove('checked');
+                }
+            });
+
+            // Update UI
+            updateSelectedSectionsDisplay();
+            updateFullProposalButton();
+        }
+
+        // Update selected sections display
+        function updateSelectedSectionsDisplay() {
+            const selectedCount = document.getElementById('selectedCount');
+            const selectedSectionsList = document.getElementById('selectedSectionsList');
+            
+            selectedCount.textContent = selectedSections.size;
+            selectedSectionsList.innerHTML = '';
+            
+            const sectionNames = {
+                'description': 'Description',
+                'deliverables': 'Deliverables',
+                'timeline': 'Timeline',
+                'cost': 'Cost',
+                'scope': 'Scope'
+            };
+            
+            selectedSections.forEach(section => {
+                const tag = document.createElement('div');
+                tag.className = 'selected-section-tag';
+                tag.textContent = sectionNames[section];
+                selectedSectionsList.appendChild(tag);
+            });
+        }
+
+        // Update full proposal button state
+        function updateFullProposalButton() {
+            const button = document.getElementById('generateFullProposalBtn');
+            const hasSelectedSections = selectedSections.size > 0;
+            const hasGeneratedContent = Array.from(selectedSections).some(section => sectionData[section]);
+            
+            button.disabled = !hasSelectedSections || !hasGeneratedContent;
+        }
+
+        // Generate individual section
+        async function generateSection(section) {
+            const inputElement = document.getElementById(section + 'Input');
+            const outputElement = document.getElementById(section + 'Output');
+            const outputContent = outputElement.querySelector('.output-content');
+            const generateBtn = document.querySelector(`[data-section="${section}"] .generate-btn`);
+            const regenerateBtn = document.querySelector(`[data-section="${section}"] .regenerate-btn`);
+            
+            const inputText = inputElement.value.trim();
+            if (!inputText) {
+                alert('Please enter some text for the ' + section + ' section.');
+                return;
+            }
+            
+            // Show loading state
+            generateBtn.disabled = true;
+            outputElement.style.display = 'block';
+            outputContent.innerHTML = '<div class="loading">Generating ' + section + '...</div>';
+            outputElement.classList.remove('error', 'success');
+            
+            const startTime = Date.now();
+            
+            try {
+                const response = await fetch(`/generate/${section}`, {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        input_text: inputText,
+                        context: sectionData
+                    })
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                const endTime = Date.now();
+                const responseTime = (endTime - startTime) / 1000;
+                
+                // Store section data
+                sectionData[section] = data.content;
+                
+                // Update UI
+                outputContent.textContent = data.content;
+                outputElement.classList.add('success');
+                regenerateBtn.style.display = 'inline-block';
+                
+                // Update stats
+                totalGeneratedSections++;
+                responseTimes.push(responseTime);
+                updateStats();
+                updateFullProposalButton();
+                
+            } catch (error) {
+                console.error('Error generating ' + section + ':', error);
+                outputContent.textContent = 'Error: ' + error.message;
+                outputElement.classList.add('error');
+            } finally {
+                generateBtn.disabled = false;
+            }
+        }
+
+        // Regenerate section
+        function regenerateSection(section) {
+            generateSection(section);
+        }
+
+       
+
+        async function generateFullProposal() {
+            if (selectedSections.size === 0) {
+                alert('Please select at least one section to include in the proposal.');
+                return;
+            }
+            
+            const button = document.getElementById('generateFullProposalBtn');
+            const proposalOutput = document.getElementById('proposalOutput');
+            
+            // Show loading state
+            button.disabled = true;
+            button.textContent = 'Generating Proposal...';
+            
+            try {
+                // Prepare request data with only selected sections that have content
+                const requestData = {
+                    selected_sections: Array.from(selectedSections),
+                    description: selectedSections.has('description') ? (document.getElementById('descriptionInput').value || '') : '',
+                    deliverables: selectedSections.has('deliverables') ? (document.getElementById('deliverablesInput').value || '') : '',
+                    timeline: selectedSections.has('timeline') ? (document.getElementById('timelineInput').value || '') : '',
+                    cost_breakdown: selectedSections.has('cost') ? (document.getElementById('costInput').value || '') : '',
+                    scope_of_work: selectedSections.has('scope') ? (document.getElementById('scopeInput').value || '') : ''
+                };
+                
+                const response = await fetch('/generate/full-proposal', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(requestData)
+                });
+                
+                if (!response.ok) {
+                    throw new Error(`HTTP error! status: ${response.status}`);
+                }
+                
+                const data = await response.json();
+                
+                // Update proposal display
+                displayFullProposal(data);
+                
+                // Scroll to proposal output
+                proposalOutput.scrollIntoView({ behavior: 'smooth' });
+                
+            } catch (error) {
+                console.error('Error generating full proposal:', error);
+                alert('Error generating proposal: ' + error.message);
+            } finally {
+                button.disabled = false;
+                button.textContent = 'Generate Full Proposal';
+                updateFullProposalButton();
+            }
+        }
+
+        // Display full proposal
+        function displayFullProposal(data) {
+            const proposalOutput = document.getElementById('proposalOutput');
+            const timestamp = document.getElementById('proposalTimestamp');
+            
+            // Update header
+            timestamp.textContent = `Generated on: ${new Date(data.timestamp).toLocaleString()}`;
+            
+            // Update summary
+            const summarySelectedCount = document.getElementById('summarySelectedCount');
+            const summarySectionsList = document.getElementById('summarySectionsList');
+            
+            summarySelectedCount.textContent = data.selected_sections.length;
+            
+            const sectionNames = {
+                'description': 'Project Description',
+                'deliverables': 'Project Deliverables', 
+                'timeline': 'Project Timeline',
+                'cost': 'Cost Breakdown',
+                'scope': 'Scope of Work'
+            };
+            
+            summarySectionsList.innerHTML = data.selected_sections.map(section => 
+                `<div class="selected-section-tag">${sectionNames[section]}</div>`
+            ).join('');
+            
+            // Show/hide sections based on selection and populate content
+            const sections = ['description', 'deliverables', 'timeline', 'cost', 'scope'];
+            sections.forEach(section => {
+                const sectionElement = document.getElementById(`proposal${section.charAt(0).toUpperCase() + section.slice(1)}Section`);
+                const contentElement = document.getElementById(`proposal${section.charAt(0).toUpperCase() + section.slice(1)}Content`);
+                
+                if (data.selected_sections.includes(section)) {
+                    sectionElement.classList.add('included');
+                    
+                    // Map section names to data properties
+                    const dataProperty = section === 'cost' ? 'cost_breakdown' : 
+                                       section === 'scope' ? 'scope_of_work' : section;
+                    
+                    contentElement.textContent = data[dataProperty] || 'Content not available';
+                } else {
+                    sectionElement.classList.remove('included');
+                }
+            });
+            
+            // Show the proposal output
+            proposalOutput.style.display = 'block';
+        }
+
+        // Download proposal as PDF (basic implementation)
+        function downloadProposal() {
+            const proposalOutput = document.getElementById('proposalOutput');
+            const proposalTitle = document.getElementById('proposalTitle').textContent;
+            
+            // Create a new window with the proposal content for printing
+            const printWindow = window.open('', '_blank');
+            printWindow.document.write(`
+                <!DOCTYPE html>
+                <html>
+                <head>
+                    <title>${proposalTitle}</title>
+                    <style>
+                        body { font-family: Arial, sans-serif; line-height: 1.6; color: #333; margin: 40px; }
+                        h1 { color: #1e3c72; text-align: center; margin-bottom: 30px; }
+                        h3 { color: #1e3c72; margin-top: 30px; margin-bottom: 15px; border-bottom: 2px solid #e1e5e9; padding-bottom: 10px; }
+                        .proposal-content { background: #f8f9fa; padding: 20px; border-radius: 10px; margin-bottom: 20px; white-space: pre-wrap; }
+                        .proposal-summary { background: #e8f4fd; padding: 20px; border-radius: 10px; margin-bottom: 30px; }
+                        .selected-section-tag { display: inline-block; background: #667eea; color: white; padding: 4px 12px; border-radius: 20px; font-size: 12px; margin: 2px; }
+                        @media print { body { margin: 20px; } }
+                    </style>
+                </head>
+                <body>
+                    ${proposalOutput.innerHTML}
+                </body>
+                </html>
+            `);
+            printWindow.document.close();
+            printWindow.print();
+        }
+
+        // Load vector store statistics
+        async function loadVectorStoreStats() {
+            try {
+                const response = await fetch('/vector-store/stats');
+                if (response.ok) {
+                    const stats = await response.json();
+                    document.getElementById('vectorDocs').textContent = stats.total_documents || '0';
+                } else {
+                    document.getElementById('vectorDocs').textContent = 'Error';
+                }
+            } catch (error) {
+                console.error('Error loading vector store stats:', error);
+                document.getElementById('vectorDocs').textContent = 'Error';
+            }
+        }
+
+        // Check API health
+        async function checkApiHealth() {
+            try {
+                const response = await fetch('/health');
+                if (response.ok) {
+                    document.getElementById('apiStatus').textContent = '🟢';
+                } else {
+                    document.getElementById('apiStatus').textContent = '🔴';
+                }
+            } catch (error) {
+                console.error('Error checking API health:', error);
+                document.getElementById('apiStatus').textContent = '🔴';
+            }
+        }
+
+        // Update statistics
+        function updateStats() {
+            document.getElementById('totalProposals').textContent = totalGeneratedSections;
+            
+            if (responseTimes.length > 0) {
+                const avgTime = responseTimes.reduce((a, b) => a + b, 0) / responseTimes.length;
+                document.getElementById('avgResponseTime').textContent = avgTime.toFixed(1) + 's';
+            }
+        }
+
+        // Auto-refresh stats every 30 seconds
+        setInterval(() => {
+            loadVectorStoreStats();
+            checkApiHealth();
+        }, 30000);
+
+        // Keyboard shortcuts
+        document.addEventListener('keydown', function(event) {
+            // Ctrl+Enter to generate section (when focused on textarea)
+            if (event.ctrlKey && event.key === 'Enter') {
+                const activeElement = document.activeElement;
+                if (activeElement.tagName === 'TEXTAREA') {
+                    const section = activeElement.id.replace('Input', '');
+                    generateSection(section);
+                }
+            }
+            
+            // Ctrl+Shift+G to generate full proposal
+            if (event.ctrlKey && event.shiftKey && event.key === 'G') {
+                event.preventDefault();
+                if (!document.getElementById('generateFullProposalBtn').disabled) {
+                    generateFullProposal();
+                }
+            }
+        });
+
+        // Auto-save inputs to localStorage (optional feature)
+        function saveInputs() {
+            const sections = ['description', 'deliverables', 'timeline', 'cost', 'scope'];
+            sections.forEach(section => {
+                const input = document.getElementById(section + 'Input').value;
+                localStorage.setItem(section + 'Input', input);
+            });
+        }
+
+        function loadInputs() {
+            const sections = ['description', 'deliverables', 'timeline', 'cost', 'scope'];
+            sections.forEach(section => {
+                const saved = localStorage.getItem(section + 'Input');
+                if (saved) {
+                    document.getElementById(section + 'Input').value = saved;
+                }
+            });
+        }
+
+        // Auto-save inputs on change
+        document.addEventListener('input', function(event) {
+            if (event.target.classList.contains('input-textarea')) {
+                setTimeout(saveInputs, 500); // Debounced save
+            }
+        });
+
+        // Load saved inputs on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadInputs();
+        });
+
+        // Add tooltips for better UX
+        function addTooltips() {
+            const tooltips = {
+                'descriptionInput': 'Describe the project objectives, goals, and key challenges you want to address.',
+                'deliverablesInput': 'List what will be delivered - systems, documentation, training, etc.',
+                'timelineInput': 'Specify project duration, phases, and key milestones.',
+                'costInput': 'Provide budget constraints and cost categories.',
+                'scopeInput': 'Define what\'s included and excluded from the project scope.'
+            };
+
+            Object.entries(tooltips).forEach(([id, tooltip]) => {
+                const element = document.getElementById(id);
+                if (element) {
+                    element.title = tooltip;
+                }
+            });
+        }
+
+        // Initialize tooltips
+        document.addEventListener('DOMContentLoaded', addTooltips);
+
+        // Error handling for network issues
+        window.addEventListener('online', function() {
+            checkApiHealth();
+        });
+
+        window.addEventListener('offline', function() {
+            document.getElementById('apiStatus').textContent = '🔴';
+        });
+    </script>
+</body>
+</html>
